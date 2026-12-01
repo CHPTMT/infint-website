@@ -536,7 +536,7 @@ V.about = () => `
         <p>Infint is run by ${esc(CONFIG.brand.owner)} out of ${esc(CONFIG.brand.city)}. What started with graduation shoots grew into events, sport, fashion and brand work, same approach every time: show up prepared, move at a good pace, and get the photos back before the day is old news.</p>
         <div class="tagcloud">${CONFIG.aboutTags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
       </div>
-      <div class="about-photo"><img src="assets/photos/about-tshedza.jpg" width="1333" height="2000" alt="Tshedza Tshiololi, Infint" loading="lazy"></div>
+      <div class="about-photo"><img src="assets/photos/about-tshedza.jpg" width="1200" height="1500" alt="Tshedza Tshiololi, Infint" loading="lazy"></div>
     </div>
   </div></section>
 
@@ -1109,3 +1109,28 @@ paintNav();
 paintFooter();
 fromHash();
 render();
+
+/* Marquee hover: only the hovered row eases down; the others keep moving */
+(function(){
+  const fine=matchMedia('(hover:hover) and (pointer:fine)');
+  let cur=null;
+  function ramp(tr,to){
+    const an=tr.getAnimations()[0]; if(!an) return;
+    cancelAnimationFrame(tr._r);
+    const step=()=>{
+      const d=to-an.playbackRate;
+      if(Math.abs(d)<0.01){an.playbackRate=to;return;}
+      an.playbackRate+=d*0.07;
+      tr._r=requestAnimationFrame(step);
+    };
+    step();
+  }
+  document.addEventListener('mouseover',e=>{
+    if(!fine.matches||!e.target.closest) return;
+    const row=e.target.closest('.mq-track');
+    if(row===cur) return;
+    if(cur) ramp(cur,1);
+    cur=row;
+    if(row) ramp(row,0.12);
+  });
+})();

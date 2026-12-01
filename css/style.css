@@ -205,6 +205,7 @@ body.menu-open{overflow:hidden}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .mq-track{display:flex;gap:clamp(12px,1.2vw,18px);width:max-content;animation:mq 70s linear infinite}
 .mq-track.rev{animation-direction:reverse;animation-duration:84s}
+.mq-track:nth-child(3){animation-duration:77s}
 .marquee:hover .mq-track{animation-play-state:paused}
 .mq-track a{flex:none;height:clamp(150px,17vw,280px);border-radius:var(--r);overflow:hidden;background:var(--ink-3)}
 .mq-track img{height:100%;width:auto;transition:transform .5s var(--ease),opacity .3s ease}

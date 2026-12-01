@@ -147,8 +147,8 @@ const PICK = (()=>{
   const cats=shuffle(Object.keys(HOME.strips));
   const pools=Object.fromEntries(cats.map(k=>[k,shuffle(HOME.strips[k].filter(id=>photo(id)&&!used.has(id)))]));
   const seq=[];
-  for(let round=0;seq.length<24&&round<30;round++) cats.forEach(k=>{const id=pools[k][round]; if(id&&seq.length<24) seq.push(id);});
-  return {slides, strips:[seq.slice(0,12),seq.slice(12)]};
+  for(let round=0;seq.length<36&&round<30;round++) cats.forEach(k=>{const id=pools[k][round]; if(id&&seq.length<36) seq.push(id);});
+  return {slides, strips:[seq.slice(0,12),seq.slice(12,24),seq.slice(24,36)]};
 })();
 
 /* Pages */

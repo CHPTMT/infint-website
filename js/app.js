@@ -536,7 +536,7 @@ V.about = () => `
         <p>Infint is run by ${esc(CONFIG.brand.owner)} out of ${esc(CONFIG.brand.city)}. What started with graduation shoots grew into events, sport, fashion and brand work, same approach every time: show up prepared, move at a good pace, and get the photos back before the day is old news.</p>
         <div class="tagcloud">${CONFIG.aboutTags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
       </div>
-      <div class="about-photo"><img src="assets/photos/about-tshedza.jpg" width="1200" height="1500" alt="Tshedza Tshiololi, Infint" loading="lazy"></div>
+      <div class="about-photo"><img src="assets/photos/about-tshedza.jpg?v=2" width="1200" height="1500" alt="Tshedza Tshiololi, Infint" loading="lazy"></div>
     </div>
   </div></section>
 

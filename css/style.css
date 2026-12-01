@@ -595,7 +595,7 @@ footer li a{display:inline-flex;align-items:center;gap:10px}
 .season-in:hover .season-thumbs span:nth-child(1){transform:rotate(-5deg) translateY(-4px)}
 .season-in:hover .season-thumbs span:nth-child(3){transform:rotate(5deg) translateY(-4px)}
 .nav-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;font-size:.62em;letter-spacing:.12em;text-transform:uppercase;font-weight:700;vertical-align:middle;background:currentColor;color:inherit}
-.nav-tag{background:none;border:1px solid currentColor}
+.nav-tag{background:none;border:0;padding:0;color:var(--accent)}
 @media (max-width:600px){.season-thumbs{display:none}}
 
 /* Seasonal promotion window on the home page */

@@ -498,6 +498,6 @@ globalThis.INFINT_CONFIG = CONFIG;
 CONFIG.seasons = [
   {key:"graduation", path:"/graduation", label:"Graduation season", headline:"Book your graduation shoot now.",
    sub:"Edited photos in five working days.", cta:"See packages",
-   windows:[[214,731],[817,1020],[1115,1220]],
+   windows:[], /* graduation season is over; put the dates back to switch the banner, menu tag and pop-up on again */
    photos:["grad-01","grad-06","grad-03"]}
 ];

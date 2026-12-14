@@ -135,10 +135,10 @@ async function booking(data, request, env, spam) {
   const ack = emailFromBlocks({
     from: bookingFrom(env),
     to: b.email,
-    subject: "I've got your booking enquiry: " + shoot + ", " + niceDate(b),
+    subject: "I've got your booking request: " + shoot + ", " + niceDate(b),
     blocks: [
       "Hi " + firstName(b) + ",",
-      "Thanks for your booking enquiry. I'll reply within " + hours + " hours to let you know if I'm available and to send a quote.",
+      "Thanks for your booking request. This is a request, not a confirmed booking. I'll check my availability and reply promptly, usually within " + hours + " hours, to approve or decline it.",
       { heading: "What you sent" },
       { rows: summaryRows(b) },
       "If anything here is wrong, reply to this email and I'll update it. Please don't pay anything yet. I'll send payment details only once I've confirmed I'm available.",

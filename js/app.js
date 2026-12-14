@@ -407,7 +407,7 @@ V.book = (q,o={}) => {
     </div>
     <div class="split-body glow"><div class="gridlines" aria-hidden="true"></div><div class="inner">
       <h1>Book a shoot.</h1>
-      <p class="lede">No payment here. Send the details, get a quote, then confirm the date.</p>
+      <p class="lede">This is a booking request, not a confirmed booking. I check my diary and either approve or decline it based on availability, and I reply promptly. No payment here.</p>
       <div class="stepper" id="stepper">
         ${BOOK_STEPS.map((t,i)=>`<div class="${step===i+1?"on":step>i+1?"done":""}"><b>${pad2(i+1)}</b>${esc(t)}</div>`).join("")}
       </div>
@@ -466,9 +466,10 @@ V.book = (q,o={}) => {
 
       <div data-step="3" style="${step===3?"":"display:none"}">
         <div id="review"></div>
-        <div class="notice" style="margin:24px 0 0">${esc(CONFIG.booking.terms)}</div>
+        <div class="notice" style="margin:24px 0 0">This is a request. Your date is only booked once I approve it. I get your details by email, check my availability and reply promptly to approve or decline.</div>
+        <div class="notice" style="margin:12px 0 0">${esc(CONFIG.booking.terms)}</div>
         <div class="form-actions"><button type="button" class="btn ghost" data-go="2">Back</button>
-          <button type="submit" class="btn magnetic" id="sendbtn">Send enquiry ${ARR}</button>
+          <button type="submit" class="btn magnetic" id="sendbtn">Send booking request ${ARR}</button>
           <a class="btn ghost" id="wabtn" target="_blank" rel="noopener" href="${waLink("Hi Tshedza, I'd like to book a shoot.")}">Send on WhatsApp instead</a>
           <a class="btn ghost" id="mailbtn" href="mailto:${esc(CONFIG.contact.bookings)}">Send by email instead</a></div>
       </div>
@@ -1011,9 +1012,9 @@ async function sendBooking(){
     $("#bookform").style.display="none"; $("#stepper").style.display="none";
     $$(".split-body h1, .split-body h1 + .lede").forEach(e=>e.style.display="none");
     const done=$("#booked"); done.style.display="block";
-    done.innerHTML=`<p class="label booked-k">Enquiry sent</p>
-      <h1 class="booked-h">Thanks, ${esc((b.name||"").split(/\s+/)[0])}. Your enquiry is in.</h1>
-      <p class="lede">I'll reply within ${CONFIG.booking.replyHours} hours to let you know if I'm available for your ${esc(svc?svc.name:"")} shoot on ${esc(day)}, with a quote.
+    done.innerHTML=`<p class="label booked-k">Request sent</p>
+      <h1 class="booked-h">Thanks, ${esc((b.name||"").split(/\s+/)[0])}. Your request is in.</h1>
+      <p class="lede">This is a request, not a confirmed booking yet. I'll check my availability for your ${esc(svc?svc.name:"")} shoot on ${esc(day)} and reply promptly, usually within ${CONFIG.booking.replyHours} hours, to approve or decline it.
       ${reply.acknowledged?`A copy of your details is on its way to <strong>${esc(b.email)}</strong>. If it isn't in your inbox in a few minutes, check spam.`:""}</p>
       <div class="review">${bookingLines().filter(([,v])=>v!=="-").map(([k,v])=>`<div class="r"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}</div>
       <div class="notice" style="margin:24px 0 0">Nothing to pay yet. I'll send payment details only once I've confirmed I'm available.</div>

@@ -185,7 +185,6 @@ V.home = () => {
       </div>
       <div class="h2-r">
         <div class="rv h2-r1" aria-hidden="true">Shot properly.</div>
-        <p class="lede rv" style="--d:.08s">${esc(CONFIG.brand.intro)}</p>
         <div class="actions rv" style="--d:.12s">
           <a class="btn" href="/book">Book a shoot ${ARR}</a>
           <a class="btn line" href="/work">See the work</a>
@@ -208,12 +207,11 @@ V.home = () => {
   <section class="section"><div class="wrap">
     <div class="head-row">
       <h2 class="h2 rv">What I shoot</h2>
-      <p class="lede rv" style="--d:.08s">A shot list ahead of time, a fast-moving shoot, and delivery on the day I said I would.</p>
     </div>
     <ul class="cat-list">
       ${CATEGORIES.map(c=>`<li><a href="/work?f=${c.key}" data-prev="${webpPath(c.cover,720)}">
         <span class="ct">${pic(c.cover,{alt:"",sizes:"76px"})}</span>
-        <span class="cn">${esc(c.name)}</span><span class="cb">${esc(c.blurb)}</span></a></li>`).join("")}
+        <span class="cn">${esc(c.name)}</span></a></li>`).join("")}
     </ul>
     <div id="cat-prev" aria-hidden="true"><img alt="" width="360" height="450" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
   </div></section>
@@ -230,10 +228,9 @@ V.home = () => {
     <div class="price-photo">${pic(HOME.ratesPhoto,{sizes:"(max-width:900px) 100vw, 50vw",alt:"",xl:true})}</div>
     <div class="price-body">
       <h2 class="h2 rv">Clear prices, before you book</h2>
-      <p class="lede rv">Every price includes editing and delivery by download link. Prices hold for the ${esc(r.updated)} season.</p>
       <div class="pricelist rv">
-        <a href="/rates?s=short"><span><strong>Short shoots</strong><small>Portraits, headshots, prom</small></span><span class="num">${fromPrice(minOf(r.short.items))}</span></a>
-        <a href="/rates?s=day"><span><strong>Full day rates</strong><small>${parseInt(r.day.items[0].hours)} to ${esc(r.day.items[r.day.items.length-1].hours)} of coverage</small></span><span class="num">${fromPrice(minOf(r.day.items))}</span></a>
+        <a href="/rates?s=short"><span><strong>Short shoots</strong></span><span class="num">${fromPrice(minOf(r.short.items))}</span></a>
+        <a href="/rates?s=day"><span><strong>Full day rates</strong></span><span class="num">${fromPrice(minOf(r.day.items))}</span></a>
       </div>
       <div class="rv"><a class="btn on-ink" href="/rates">See all rates ${ARR}</a></div>
     </div>
@@ -242,7 +239,7 @@ V.home = () => {
   <section class="section"><div class="wrap">
     <div class="head-row"><h2 class="h2 rv">How a booking works</h2></div>
     <dl class="flow">
-      ${CONFIG.howItWorks.map(([t,d],i)=>`<div class="rv" style="--d:${i*.05}s"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}
+      ${CONFIG.howItWorks.map(([t,d],i)=>`<div class="rv" style="--d:${i*.05}s"><dt>${esc(t)}</dt></div>`).join("")}
     </dl>
   </div></section>
 

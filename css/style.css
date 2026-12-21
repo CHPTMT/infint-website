@@ -5,7 +5,7 @@
 
 :root{
   --paper:#F4F4ED;--paper-2:#E6E7DE;--night:#222B35;--ink:#0E1115;--ink-2:#1B2027;--soft:#3A3F47;
-  --accent:#7E9AB6;--accent-deep:#6C8AA8;--rule:rgba(14,17,21,.2);
+  --accent:#435B94;--accent-deep:#364C7E;--accent-soft:#A9B9DB;--rule:rgba(14,17,21,.2);
   --max:1560px;--gut:clamp(18px,3.6vw,56px);--sec:clamp(72px,10vw,150px);--hdr:68px;
   --display:'Anybody',Impact,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
@@ -468,3 +468,24 @@ header.site #burger{border:0;border-radius:10px;background:var(--paper-2);color:
 .estimator .lede,.estimator .small,.cta .lede,.cta p{color:var(--ink)}
 #totop{min-height:44px;min-width:44px}
 .out .label{color:var(--ink)}
+
+/* Muted royal navy accent: light text on it, a soft tint where it sits on dark */
+::selection{background:var(--ink);color:var(--accent-soft)}
+.btn.on-ink,footer .btn,header.site .hdr-cta,header.site .btn{color:var(--paper)}
+.btn:hover{color:var(--paper)}
+nav.main,.cta,.estimator,.pkg.featured,.split-photo .over{color:var(--paper)}
+nav.main :focus-visible,.cta :focus-visible,.estimator :focus-visible{outline-color:var(--paper)}
+.cta .lede,.cta p,.estimator .lede,.estimator .small,.estimator .label,.out .label{color:var(--paper)}
+.cta .btn{background:var(--paper);color:var(--ink)}
+.cta .btn.line{background:rgba(14,17,21,.24);color:var(--paper)}
+.cta .btn.line:hover{background:var(--paper);color:var(--ink)}
+.cat-list a:hover .cn{color:var(--paper)}
+.contact-list a:hover,.contact-list a:hover .k{color:var(--paper)}
+.lb .nav:hover,.lb .lbico:hover{color:var(--paper)}
+.pricelist .num,footer .f-h{color:var(--accent-soft)}
+footer.site a:hover,#totop:hover{color:var(--accent-soft)}
+.band-row.a span{color:var(--accent-soft)}
+.cat-list a{grid-template-columns:1fr}
+@media(max-width:700px){.cat-list a{grid-template-columns:76px minmax(0,1fr)}}
+.estimator .hint,.estimator .hint *{color:var(--paper)}
+.estimator .out .hint{color:var(--paper)}

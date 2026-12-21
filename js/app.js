@@ -172,14 +172,16 @@ function seasonBanner(){
 }
 V.home = () => {
   const r=CONFIG.rates, sl=PICK.slides;
+  /* Hero photo: the dark prom frame. The white studio portrait clashes with the warm paper, so it is not used here. */
+  const heroS=sl.find(x=>x.word==="Prom")||sl[0], revS=sl.filter(x=>x!==heroS&&x.word!=="Portraits");
   const fsz='(max-width:960px) 74vw, 30vw';
   return `
   <section class="hero2" id="stage">
     <div class="h2-grid">
       <h1 class="h2-l rv">Your day,<span class="vh"> shot properly.</span></h1>
       <div class="h2-photo">
-        ${pic(sl[sl.length-1].id,{sizes:"(max-width:900px) 92vw, 36vw",eager:true,high:true,alt:photo(sl[sl.length-1].id)?photo(sl[sl.length-1].id).alt:""})}
-        <div class="h2-rev" id="rev" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-ids="${sl.slice(0,-1).map(x=>x.id).join(",")}"></div>
+        ${pic(heroS.id,{sizes:"(max-width:900px) 92vw, 36vw",eager:true,high:true,alt:photo(heroS.id)?photo(heroS.id).alt:""})}
+        <div class="h2-rev" id="rev" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-ids="${revS.map(x=>x.id).join(",")}"></div>
       </div>
       <div class="h2-r">
         <div class="rv h2-r1" aria-hidden="true">Shot properly.</div>

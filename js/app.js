@@ -174,21 +174,33 @@ V.home = () => {
   const r=CONFIG.rates, sl=PICK.slides;
   const fsz='(max-width:960px) 74vw, 30vw';
   return `
-  <section class="hero on-amber">
-    <div class="wrap hero-top">
-      <h1 class="rv">Your day, shot properly.</h1>
-      <div class="hero-side rv" style="--d:.08s">
-        <p class="lede">${esc(CONFIG.brand.intro)}</p>
-        <div class="actions">
+  <section class="hero2" id="stage">
+    <div class="h2-grid">
+      <h1 class="h2-l rv">Your day,<span class="vh"> shot properly.</span></h1>
+      <div class="h2-photo">
+        ${pic(sl[sl.length-1].id,{sizes:"(max-width:900px) 92vw, 36vw",eager:true,high:true,alt:photo(sl[sl.length-1].id)?photo(sl[sl.length-1].id).alt:""})}
+        <div class="h2-rev" id="rev" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-ids="${sl.slice(0,-1).map(x=>x.id).join(",")}"></div>
+      </div>
+      <div class="h2-r">
+        <div class="rv h2-r1" aria-hidden="true">Shot properly.</div>
+        <p class="lede rv" style="--d:.08s">${esc(CONFIG.brand.intro)}</p>
+        <div class="actions rv" style="--d:.12s">
           <a class="btn" href="/book">Book a shoot ${ARR}</a>
           <a class="btn line" href="/work">See the work</a>
         </div>
       </div>
     </div>
-    <div class="wrap"><div class="frames" id="frames">
-      ${sl.map((s,i)=>{const c=CATEGORIES.find(c=>c.cover&&photo(s.id)&&photo(s.id).cat===c.key);
-        return `<a class="frame" href="/work${c?"?f="+c.key:""}">${pic(s.id,{sizes:fsz,eager:i<2,high:i===0,alt:photo(s.id)?photo(s.id).alt:""})}<span class="fl">${esc(s.word)}</span></a>`;}).join("")}
-    </div></div>
+    <aside class="next-card" aria-label="Booking">
+      <span>Johannesburg</span>
+      <strong>Reply within ${CONFIG.booking.replyHours} hours</strong>
+      <a href="/book">Check a date</a>
+    </aside>
+  </section>
+
+  <section class="band on-ink" aria-label="What I shoot">
+    <div class="band-row a"><div class="band-track">${Array(4).fill("<span>Your day, shot properly</span>").join("")}</div></div>
+    <div class="band-photo">${pic("portrait-27",{sizes:"(max-width:700px) 60vw, 26vw",alt:""})}</div>
+    <div class="band-row b"><div class="band-track">${Array(4).fill("<span>Portraits Events Prom Sport Fashion</span>").join("")}</div></div>
   </section>
 
   <section class="section"><div class="wrap">
@@ -826,7 +838,23 @@ function wireView(page,q){
 }
 
 /* Home: a photo follows the pointer over the list of kinds of work (desktop only) */
+function wireStage(){
+  const st=$("#stage"), box=$(".h2-photo",st||document), rev=$("#rev"); if(!st||!box||!rev) return;
+  const img=$("img",rev), ids=(img.dataset.ids||"").split(",").filter(Boolean); if(!ids.length) return;
+  let k=0,r=0,tr=0,x=0,y=0,raf=0,idle=0;
+  const next=()=>{img.src=webpPath(ids[k%ids.length],1200); k++;};
+  const draw=()=>{raf=0; r+=(tr-r)*.18; rev.style.clipPath=`circle(${r.toFixed(1)}px at ${x}px ${y}px)`;
+    if(Math.abs(tr-r)>.5) raf=requestAnimationFrame(draw); else if(tr===0) rev.style.clipPath="circle(0px at 50% 50%)";};
+  const kick=()=>{if(!raf) raf=requestAnimationFrame(draw);};
+  if(FINE.matches && !matchMedia("(prefers-reduced-motion:reduce)").matches){
+    box.addEventListener("pointerenter",()=>{next();});
+    box.addEventListener("pointermove",e=>{const b=box.getBoundingClientRect();x=e.clientX-b.left;y=e.clientY-b.top;tr=Math.min(b.width,b.height)*.26;kick();
+      clearTimeout(idle); idle=setTimeout(()=>{tr=0;kick();},700);});
+    box.addEventListener("pointerleave",()=>{tr=0;kick();});
+  }
+}
 function wireHero(){
+  wireStage();
   const prev=$("#cat-prev"); if(!prev||!FINE.matches) return;
   const img=$("img",prev); let x=0,y=0,raf=0;
   const place=()=>{raf=0; const w=prev.offsetWidth,h=prev.offsetHeight;

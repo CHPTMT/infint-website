@@ -40,10 +40,10 @@ Plain HTML, CSS and JavaScript with no build step and no framework. Live at http
 
 - Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.
 - Never invent testimonials, logos, user counts or stats. No stat rows, no pill badges above headings, no numbered 1 2 3 steps, no gradients, no glow, no purple, no blurred glass, no FAQ accordion.
-- Light page: paper `#EEEEE9`, ink `#0E1115`, amber `#FFA000` used as large flat panels (hero, call to action, estimator, menu). Text on amber is always ink. Ink panels are used once or twice for contrast (prices, footer). No grey text: secondary text is `--soft` `#3A3F47`.
+- Light page: warm paper `#F4F4ED`, ink `#0E1115`, muted dusty blue `#7E9AB6` (`--accent`) for flat panels (call to action, estimator, menu) and the header button. Text on blue is always ink. Night blue-grey `#222B35` (`--night`) replaces black for dark blocks (marquee band, prices, footer). No grey text: secondary text is `--soft` `#3A3F47`. Reference: landonorris.com (warm paper, dark tinted blocks, one accent, large type band with a photo).
 - Fonts: Anybody (variable weight and width) for all big titles, uppercase, condensed; Hanken Grotesk for everything else. Both self-hosted in `assets/fonts`. Tokens `--display` and `--body`. No italics.
-- Square corners everywhere. Buttons are rectangles. Photos are never rounded and never glow.
-- The hero photo strip expands on hover, the category list shows a photo that follows the pointer. Keep motion to those and one plain fade-up on scroll.
+- Photos are square, never rounded, never glow. Buttons are rounded 10px with no border. Cards use the same 10px.
+- Motion: the hero photo reveals a second photo through a circle that follows the pointer, the type band moves slowly (off for reduced motion), the category list shows a photo that follows the pointer, and one plain fade-up on scroll.
 - About photo is black and white with extra contrast; keep it that height.
 - The client gallery lives at infint.co.za/gallery. It is a separate project (infint-gallery); the only gallery code in this repo is the forwarder functions/gallery/[[path]].js. Do not change it unless asked, and do not add other galleries, admin pages or databases to this site.
 - Within each Work category, photos are ordered so frames from the same shoot never sit next to each other. `node tools/order-photos.js --write` does this. Run it after adding photos.

@@ -5,7 +5,7 @@
 
 :root{
   --paper:#F4F4ED;--paper-2:#E6E7DE;--night:#222B35;--ink:#0E1115;--ink-2:#1B2027;--soft:#3A3F47;
-  --accent:#435B94;--accent-deep:#364C7E;--accent-soft:#A9B9DB;--rule:rgba(14,17,21,.2);
+  --accent:#2E4170;--accent-deep:#243459;--accent-soft:#A9B9DB;--rule:rgba(14,17,21,.2);
   --max:1560px;--gut:clamp(18px,3.6vw,56px);--sec:clamp(72px,10vw,150px);--hdr:68px;
   --display:'Anybody',Impact,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);

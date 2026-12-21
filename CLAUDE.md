@@ -36,14 +36,19 @@ Plain HTML, CSS and JavaScript with no build step and no framework. Live at http
 - Write the brand as "Infint" (capital I, rest lowercase) in all text: the site, page titles, image descriptions, emails and sender names. Only the logo image is uppercase.
 - Documents he asks for (Word, PDF): Times New Roman 12 pt, no italics, no comments.
 
-## Design rules
+## Design rules (revamp branch)
 
-- Colours: ink `#0E1115`, white, bone `#F5F5F3`, amber accent `#FFA000` (from his logo). Keep these.
-- Fonts: Work Sans for body and small text (paragraphs, labels, buttons, rate card names, FAQ, menu category list; 400 or 500, white or bone, never thin or grey), Outfit for the large light section headings, and Montserrat Bold or Black (big titles, menu links, prices and big numbers, About text). All self-hosted in `assets/fonts`; the CSS tokens are `--body`, `--display` and `--heavy`. No italic accent words.
+- Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.
+- Never invent testimonials, logos, user counts or stats. No stat rows, no pill badges above headings, no numbered 1 2 3 steps, no gradients, no glow, no purple, no blurred glass, no FAQ accordion.
+- Light page: paper `#EEEEE9`, ink `#0E1115`, amber `#FFA000` used as large flat panels (hero, call to action, estimator, menu). Text on amber is always ink. Ink panels are used once or twice for contrast (prices, footer). No grey text: secondary text is `--soft` `#3A3F47`.
+- Fonts: Anybody (variable weight and width) for all big titles, uppercase, condensed; Hanken Grotesk for everything else. Both self-hosted in `assets/fonts`. Tokens `--display` and `--body`. No italics.
+- Square corners everywhere. Buttons are rectangles. Photos are never rounded and never glow.
+- The hero photo strip expands on hover, the category list shows a photo that follows the pointer. Keep motion to those and one plain fade-up on scroll.
 - About photo is black and white with extra contrast; keep it that height.
-- No thin decorative lines beside headings. The client gallery lives at infint.co.za/gallery. It is a separate project (infint-gallery); the only gallery code in this repo is the forwarder functions/gallery/[[path]].js. Do not change it unless asked, and do not add other galleries, admin pages or databases to this site.
-- Within each Work category, photos are ordered so frames from the same shoot never sit next to each other. `node tools/order-photos.js --write` does this: it works out shoots from the original file names and checks the real grid at 2 to 6 columns. Run it after adding photos.
-- No low-res photos: `srcset` widths must be each file's real width (thumbs are 720 px on the LONG side). Photos shown big (hero pools, rates teaser) also have 2600 px copies in `assets/hero`; rebuild them with `tools\resize-hero.ps1` after changing a pool, and only put photos into a hero pool whose original is at least 2600 px on the long side.
+- The client gallery lives at infint.co.za/gallery. It is a separate project (infint-gallery); the only gallery code in this repo is the forwarder functions/gallery/[[path]].js. Do not change it unless asked, and do not add other galleries, admin pages or databases to this site.
+- Within each Work category, photos are ordered so frames from the same shoot never sit next to each other. `node tools/order-photos.js --write` does this. Run it after adding photos.
+- No low-res photos: `srcset` widths must be each file's real width. Photos shown big also have 2600 px copies in `assets/hero`.
+- The season banner and promo pop-up code in `js/app.js` is dormant and has no styles in the revamp. Restyle it before switching a season on.
 
 ## Adding photos
 

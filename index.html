@@ -8,8 +8,8 @@
 <title>Infint</title>
 <meta name="description" content="Infint is a Johannesburg photographer, Tshedza Tshiololi. Portrait, event, sports, fashion, graduation, prom, wedding and corporate photography.">
 <link rel="canonical" id="canon" href="https://infint.co.za/">
-<meta name="theme-color" content="#0E1115">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#EEEEE9">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png">
@@ -20,22 +20,18 @@
 <meta property="og:url" content="https://infint.co.za/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://infint.co.za/assets/photos/fashion-01.jpg">
-<script>/* The first hero photo (HOME.slides in js/content.js) starts downloading at once, on the home page only. Keep in step with its WebP srcset in app.js. */
-if(location.pathname==="/"){var l=document.createElement("link");l.rel="preload";l.as="image";l.type="image/webp";l.fetchPriority="high";
-  l.setAttribute("imagesrcset","assets/w/360/fashion-16.webp 240w, assets/w/720/fashion-16.webp 480w, assets/w/1200/fashion-16.webp 799w, assets/w/2000/fashion-16.webp 1332w, assets/w/2600/fashion-16.webp 1732w");
-  l.setAttribute("imagesizes","(max-width:960px) 100vw, 56vw");document.head.appendChild(l);}</script>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anybody-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-latin.woff2" crossorigin>
 <!-- ?v= forces fresh copies after a change: infint.co.za tells browsers to keep CSS and JS for 4 hours. Change it whenever css/ or js/ changes. -->
-<link rel="stylesheet" href="css/style.css?v=20261214a">
+<link rel="stylesheet" href="css/style.css?v=20261221a">
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
 <header class="site" id="hdr">
   <div class="bar">
-    <a href="/" class="logo" aria-label="Infint home"><img src="assets/brand/infint-wordmark-white-transparent.png" width="867" height="165" alt="Infint"></a>
-    <a href="/contact" class="btn sm hdr-cta magnetic">General enquiry</a>
-    <a href="/book" class="btn sm hdr-cta magnetic">Book a shoot</a>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <a href="/" class="logo" aria-label="Infint home"><img src="assets/brand/infint-wordmark-ink-transparent.png" width="867" height="165" alt="Infint"></a>
+    <a href="/book" class="btn sm hdr-cta">Book a shoot</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="bt">Menu</span><i aria-hidden="true"></i></button>
     <nav class="main" id="nav" aria-label="Main">
       <div class="nav-inner">
         <a href="/work" class="nav-l" style="--i:0">Work</a>
@@ -58,8 +54,8 @@ if(location.pathname==="/"){var l=document.createElement("link");l.rel="preload"
       <div class="f-intro">
         <p class="f-big">Photography for portraits, events, sport, fashion and graduations. Based in Johannesburg, shooting anywhere in Gauteng and beyond.</p>
         <div class="f-actions">
-          <a class="btn magnetic" href="/book">Book a shoot <span class="arr" aria-hidden="true"></span></a>
-          <a class="btn magnetic" href="/contact">General enquiry</a>
+          <a class="btn" href="/book">Book a shoot <span class="arr" aria-hidden="true"></span></a>
+          <a class="btn line" href="/contact">General enquiry</a>
         </div>
       </div>
       <div>
@@ -102,7 +98,7 @@ if(location.pathname==="/"){var l=document.createElement("link");l.rel="preload"
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/content.js?v=20261214a"></script>
-<script src="js/app.js?v=20261214a"></script>
+<script src="js/content.js?v=20261221a"></script>
+<script src="js/app.js?v=20261221a"></script>
 </body>
 </html>

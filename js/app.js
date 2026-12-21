@@ -70,7 +70,7 @@ function iconLink(key,url,label,newTab){
 
 /* Shared building blocks */
 function pageHead(title,sub,extra=""){
-  return `<section class="page-head glow" style="--gx:78%;--gy:10%"><div class="gridlines" aria-hidden="true"></div><div class="wrap">
+  return `<section class="page-head"><div class="wrap">
     <h1 class="display rv">${title}</h1>
     ${sub?`<p class="lede rv" style="--d:.08s">${esc(sub)}</p>`:""}${extra}
   </div></section>`;
@@ -83,8 +83,8 @@ function tileGrid(ids,{eager=0}={}){
     const p=photo(id);
     /* The name starts with the category shown on the photo, so it matches what is on screen */
     return `<figure class="tile${i<eager?"":" rv"}" data-id="${id}" data-i="${i}" data-r="${p.r}" tabindex="0" role="button" aria-label="${esc(catName(p.cat))}. Open photo: ${esc(p.alt||"Infint photograph")}">
-      <div class="tile-in"${p.c?` style="background:${p.c}"`:""}>${pic(id,{eager:i<eager,high:i<Math.min(4,eager),sizes:"(max-width:700px) 50vw, (max-width:1100px) 33vw, (max-width:1279px) 25vw, (max-width:1799px) 20vw, 17vw"})}
-      <figcaption class="cap">${esc(catName(p.cat))}</figcaption></div></figure>`;}).join("")}</div>`;
+      <div class="tile-in"${p.c?` style="background:${p.c}"`:""}>${pic(id,{eager:i<eager,high:i<Math.min(4,eager),sizes:"(max-width:700px) 50vw, (max-width:1100px) 33vw, (max-width:1279px) 25vw, (max-width:1799px) 20vw, 17vw"})}</div>
+      <figcaption class="cap">${esc(catName(p.cat))}</figcaption></figure>`;}).join("")}</div>`;
 }
 const MASONRY_COLS = w => w>=1800?6:w>=1280?5:w>1100?4:w>700?3:2;
 function layoutMasonry(){
@@ -95,7 +95,7 @@ function layoutMasonry(){
     const cols=Array.from({length:n},()=>{const c=document.createElement("div");c.className="mcol";return c;});
     const h=new Array(n).fill(0);
     /* Each photo goes to the shortest column, so the order reads left to right */
-    tiles.forEach(t=>{const k=h.indexOf(Math.min(...h)); cols[k].appendChild(t); h[k]+=1/(Number(t.dataset.r)||.667)+.06;});
+    tiles.forEach(t=>{const k=h.indexOf(Math.min(...h)); cols[k].appendChild(t); h[k]+=1/(Number(t.dataset.r)||.667)+.14;});
     m.replaceChildren(...cols); m.dataset.cols=n;
   });
 }
@@ -104,10 +104,10 @@ addEventListener("resize",()=>{clearTimeout(masonryT);masonryT=setTimeout(layout
 function ctaBlock(){
   return `<section class="section pt0"><div class="wrap"><div class="cta rv">
     <h2>Let's put your date in the diary.</h2>
-    <div><p>Tell me what you are shooting and when. You will get a written quote and a hold on the date within 24 hours.</p>
+    <div><p>Send a booking request with the date and the kind of shoot. I check my diary and reply, usually within ${CONFIG.booking.replyHours} hours, to approve or decline it.</p>
     <div class="actions">
-      <a class="btn inky magnetic" href="/book">Start a booking ${ARR}</a>
-      <a class="btn ghost" href="${waLink("Hi Tshedza, I'd like to book a shoot.")}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="/book">Start a booking ${ARR}</a>
+      <a class="btn line" href="${waLink("Hi Tshedza, I'd like to book a shoot.")}" target="_blank" rel="noopener">WhatsApp</a>
     </div></div></div></div></section>`;
 }
 /* Profile screenshots live in assets/socials (tools/make-socials.js); w is each file's width at 1000 px tall */
@@ -125,7 +125,7 @@ function socialCards(){
       </picture></span></a>
       <span class="plat"><span aria-hidden="true" style="display:inline-flex">${ICON[s.key]}</span>${s.plat}</span>
       <span class="handle">${esc(s.handle)}</span>
-      <a class="btn ghost sm" ${go}>Open ${s.plat} ${ARR}</a>
+      <a class="btn line sm" ${go}>Open ${s.plat} ${ARR}</a>
     </div>`;}).join("")}</div>`;
 }
 
@@ -167,107 +167,75 @@ function seasonBanner(){
     <a class="season-in rv" href="${esc(s.path)}">
       <span class="season-text"><span class="label">${esc(s.label)}</span><strong>${esc(s.headline)}</strong><span class="season-sub">${esc(s.sub)} From ${money(minOf(r.grads.items))}.</span></span>
       <span class="season-thumbs" aria-hidden="true">${s.photos.map(id=>`<span>${pic(id,{sizes:"120px",alt:""})}</span>`).join("")}</span>
-      <span class="btn magnetic">${esc(s.cta)} ${ARR}</span>
+      <span class="btn">${esc(s.cta)} ${ARR}</span>
     </a></div></section>`;
 }
 V.home = () => {
   const r=CONFIG.rates, sl=PICK.slides;
+  const fsz='(max-width:960px) 74vw, 30vw';
   return `
-  <section class="hero" style="--slide:6.5s">
-    <div class="hero-photo" id="hero-photo">
-      ${sl.map((s,i)=>{const p=photo(s.id), set=srcsetOf(s.id,true), wset=webpSetOf(s.id,true), on=i===0, sz='sizes="(max-width:960px) 100vw, 56vw"';
-        /* The first photo matches the preload in index.html; the others get their files when their turn comes (wireHero) */
-        return `<div class="slide ${on?"on":""}" data-word="${esc(s.word)}"><picture>
-          <source type="image/webp" ${on?`srcset="${wset}"`:`data-srcset="${wset}"`} ${sz}>
-          <img ${on?`src="${thumbPath(s.id)}" srcset="${set}" fetchpriority="high"`:`data-src="${thumbPath(s.id)}" data-srcset="${set}"`}
-            ${sz} width="720" height="${Math.round(720/p.r)}" decoding="async" alt="${esc(p.alt||"Infint photograph")}"></picture></div>`;}).join("")}
-      <div class="hero-dots" role="group" aria-label="Choose a photo">${sl.map((s,i)=>`<button type="button" class="${i===0?"on":""}" data-go="${i}" aria-label="Show ${esc(s.word)} photo"></button>`).join("")}</div>
-      <div class="hero-word" aria-hidden="true">
-        <span class="mega" id="hero-word"><span>${esc(sl[0].word)}</span></span>
-        <span class="hero-count" id="hero-count"><b>01</b> / ${pad2(sl.length)}</span>
-      </div>
-    </div>
-    <div class="hero-panel">
-      <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="gridlines" aria-hidden="true"></div>
-      <div class="hero-meta label"><span>Photography</span><span>${esc(CONFIG.brand.city)}, ZA</span></div>
-      <div>
-        <h1>Your day, shot properly.</h1>
+  <section class="hero on-amber">
+    <div class="wrap hero-top">
+      <h1 class="rv">Your day, shot properly.</h1>
+      <div class="hero-side rv" style="--d:.08s">
         <p class="lede">${esc(CONFIG.brand.intro)}</p>
         <div class="actions">
-          <a class="btn magnetic" href="/book">Book a shoot ${ARR}</a>
-          <a class="btn magnetic" href="/contact">General enquiry</a>
-          <a class="btn ghost" href="/work">See the work</a>
+          <a class="btn" href="/book">Book a shoot ${ARR}</a>
+          <a class="btn line" href="/work">See the work</a>
         </div>
       </div>
-      <div class="specs">
-        <div><span class="mega">JHB</span><span class="label">Home base</span></div>
-        <div><span class="mega">${CATEGORIES.length}</span><span class="label">Kinds of work</span></div>
-        <div><span class="mega">24<sup>H</sup></span><span class="label">To a written quote</span></div>
-      </div>
     </div>
+    <div class="wrap"><div class="frames" id="frames">
+      ${sl.map((s,i)=>{const c=CATEGORIES.find(c=>c.cover&&photo(s.id)&&photo(s.id).cat===c.key);
+        return `<a class="frame" href="/work${c?"?f="+c.key:""}">${pic(s.id,{sizes:fsz,eager:i<2,high:i===0,alt:photo(s.id)?photo(s.id).alt:""})}<span class="fl">${esc(s.word)}</span></a>`;}).join("")}
+    </div></div>
   </section>
 
-  ${seasonBanner()}
-
-  <section class="marquee" aria-label="A moving strip of recent photos">
-    ${PICK.strips.map((row,ri)=>{const ok=row;
-      /* Strip photos are 150 px tall on phones, 17vw in between and 280 px on wide screens */
-      const wide=id=>{const r=photo(id).r; return `(max-width:882px) ${Math.round(150*r)}px, (max-width:1647px) ${Math.round(17*r)}vw, ${Math.round(280*r)}px`;};
-      const cell=(id,dup)=>`<a href="/work?f=${photo(id).cat}" ${dup?'tabindex="-1" aria-hidden="true"':""}>${pic(id,{sizes:wide(id),alt:dup?"":undefined})}</a>`;
-      return `<div class="mq-track ${ri%2?"rev":""}">${ok.map(id=>cell(id,0)).join("")}${ok.map(id=>cell(id,1)).join("")}</div>`;}).join("")}
-  </section>
-
-  <section class="section"><div class="wrap wide">
+  <section class="section"><div class="wrap">
     <div class="head-row">
-      <h2 class="h2 rv">Seven kinds of work.</h2>
-      <p class="lede rv" style="--d:.08s">Done the same way every time: a shot list ahead of time, a fast-moving shoot, and delivery on the day I said I would.</p>
+      <h2 class="h2 rv">What I shoot</h2>
+      <p class="lede rv" style="--d:.08s">A shot list ahead of time, a fast-moving shoot, and delivery on the day I said I would.</p>
     </div>
-    <div class="cats">
-      ${CATEGORIES.map((c,i)=>`<a class="cat rv" style="--d:${(i%5)*.06}s" href="/work?f=${c.key}">
-        ${pic(c.cover,{alt:"",sizes:i===0?(photo(c.cover).r>1?"(max-width:1200px) 100vw, 65vw":"(max-width:1200px) 100vw, 40vw")
-        :(photo(c.cover).r>1?"(max-width:700px) 80vw, (max-width:1200px) 55vw, 36vw":"(max-width:700px) 50vw, (max-width:1200px) 34vw, 22vw")})}
-        <span class="meta"><span><h3>${esc(c.name)}</h3><p>${esc(c.blurb)}</p></span></span>
-      </a>`).join("")}
-    </div>
+    <ul class="cat-list">
+      ${CATEGORIES.map(c=>`<li><a href="/work?f=${c.key}" data-prev="${webpPath(c.cover,720)}">
+        <span class="ct">${pic(c.cover,{alt:"",sizes:"76px"})}</span>
+        <span class="cn">${esc(c.name)}</span><span class="cb">${esc(c.blurb)}</span>
+        <span class="go" aria-hidden="true">${ICON.go.replace('width="16" height="16"','width="24" height="24"')}</span></a></li>`).join("")}
+    </ul>
+    <div id="cat-prev" aria-hidden="true"><img alt="" width="360" height="450" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
   </div></section>
 
-  <section class="section pt0"><div class="wrap wide">
+  <section class="section pt0"><div class="wrap">
     <div class="head-row">
-      <h2 class="h2 rv">Recent frames.</h2>
+      <h2 class="h2 rv">Recent frames</h2>
       <a class="link rv" href="/work">Full portfolio ${ICON.go}</a>
     </div>
     ${tileGrid(HOME.featured)}
   </div></section>
 
-  <section class="feature">
-    <div class="feature-photo">
-      ${pic(HOME.ratesPhoto,{sizes:"(max-width:900px) 100vw, 50vw",cls:"px",alt:"",xl:true})}
-      <div class="over"><span class="label">Short shoots</span><span class="mega">${fromPrice(minOf(r.short.items))}</span></div>
-    </div>
-    <div class="feature-body glow">
-      <div class="gridlines" aria-hidden="true"></div>
-      <h2 class="h2 rv">Clear prices, before you book.</h2>
+  <section class="on-ink price-split">
+    <div class="price-photo">${pic(HOME.ratesPhoto,{sizes:"(max-width:900px) 100vw, 50vw",alt:"",xl:true})}</div>
+    <div class="price-body">
+      <h2 class="h2 rv">Clear prices, before you book</h2>
       <p class="lede rv">Every price includes editing and delivery by download link. Prices hold for the ${esc(r.updated)} season.</p>
       <div class="pricelist rv">
-        <a href="/rates?s=short"><span><strong>Short shoots</strong><small>Portraits, headshots, prom</small></span><span class="mega">${fromPrice(minOf(r.short.items))}</span><span class="go">${ICON.go}</span></a>
-        <a href="/rates?s=day"><span><strong>Full day rates</strong><small>${parseInt(r.day.items[0].hours)} to ${esc(r.day.items[r.day.items.length-1].hours)} of coverage</small></span><span class="mega">${fromPrice(minOf(r.day.items))}</span><span class="go">${ICON.go}</span></a>
+        <a href="/rates?s=short"><span><strong>Short shoots</strong><small>Portraits, headshots, prom</small></span><span class="num">${fromPrice(minOf(r.short.items))}</span><span class="go">${ICON.go}</span></a>
+        <a href="/rates?s=day"><span><strong>Full day rates</strong><small>${parseInt(r.day.items[0].hours)} to ${esc(r.day.items[r.day.items.length-1].hours)} of coverage</small></span><span class="num">${fromPrice(minOf(r.day.items))}</span><span class="go">${ICON.go}</span></a>
       </div>
-      <div class="rv"><a class="btn ghost" href="/rates">See all rates ${ARR}</a></div>
+      <div class="rv"><a class="btn on-ink" href="/rates">See all rates ${ARR}</a></div>
     </div>
   </section>
 
   <section class="section"><div class="wrap">
-    <div class="head-row"><h2 class="h2 rv">How a booking works.</h2></div>
-    <ol class="steps-row" style="list-style:none;margin:0;padding:0">
-      ${CONFIG.howItWorks.map(([t,d],i)=>`<li class="step rv" style="--d:${i*.08}s">
-        <span class="mega" aria-hidden="true">${pad2(i+1)}</span><h3 class="h3">${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}
-    </ol>
+    <div class="head-row"><h2 class="h2 rv">How a booking works</h2></div>
+    <dl class="flow">
+      ${CONFIG.howItWorks.map(([t,d],i)=>`<div class="rv" style="--d:${i*.05}s"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}
+    </dl>
   </div></section>
 
   <section class="section pt0"><div class="wrap">
     <div class="head-row">
-      <h2 class="h2 rv">Follow along.</h2>
+      <h2 class="h2 rv">Follow along</h2>
       <a class="link rv" href="/socials">All socials ${ICON.go}</a>
     </div>
     ${socialCards()}
@@ -279,7 +247,7 @@ V.work = (q) => {
   const cat = CATEGORIES.find(c=>c.key===q.f);
   S.filter = cat ? cat.key : "all";
   /* Categories are chosen from the menu; this button opens it */
-  const folio = `<p class="rv" style="--d:.12s;margin:26px 0 0"><a class="btn ghost" href="${esc(CONFIG.portfolioUrl)}" target="_blank" rel="noopener">Infint Portfolio ${ARR}</a></p>`;
+  const folio = `<p class="rv" style="--d:.12s;margin:26px 0 0"><a class="btn line" href="${esc(CONFIG.portfolioUrl)}" target="_blank" rel="noopener">Infint Portfolio ${ARR}</a></p>`;
   const pick = folio+`<p class="rv" style="--d:.14s;margin:22px 0 0"><button type="button" class="link" data-open-menu>${cat?"Other categories":"Choose a category"} ${ICON.go}</button></p>`;
   return `
   ${cat ? pageHead(esc(cat.name)+".",cat.blurb,pick)
@@ -300,35 +268,27 @@ V.rates = () => {
 
   <section class="section pt0" id="grads"><div class="wrap">
     <div class="head-row">
-      <div class="rv"><h2 class="h2">${esc(r.grads.title)}</h2><p class="mega startp">${fromPrice(minOf(r.grads.items))}</p></div>
+      <div class="rv"><h2 class="h2">${esc(r.grads.title)}</h2><p class="num startp">${fromPrice(minOf(r.grads.items))}</p></div>
       <p class="lede rv" style="--d:.08s">${esc(r.grads.note)}</p>
     </div>
-    <div class="pkgs">
-      ${r.grads.items.map((p,i)=>`<div class="pkg rv ${p.feature?"featured":""}" style="--d:${i*.08}s">
-        <div class="top"><span class="name">${esc(p.name)}</span>${p.feature?'<span class="badge">Most booked</span>':`<span class="label">${esc(p.dur)}</span>`}</div>
-        <div class="mega">${price(p.price)}</div>
-        <div class="sub">${p.feature?esc(p.dur)+", ":""}${esc(p.images)}</div>
-        <ul>${p.includes.map(i=>`<li><span>${esc(i)}</span></li>`).join("")}</ul>
-        <a class="btn ${p.feature?"magnetic":"ghost"}" href="/book?service=graduation&pkg=${encodeURIComponent(p.name)}">Book ${esc(p.name)} ${ARR}</a>
-      </div>`).join("")}
-    </div>
+    ${pkgRows(r.grads.items,r)}
   </div></section>
 
   <section class="section pt0"><div class="wrap grid g2" style="align-items:start">
     <div class="panel rv" id="short">
       <h2>${esc(r.short.title)}</h2>
-      <p class="mega startp">${fromPrice(minOf(r.short.items))}</p>
+      <p class="num startp">${fromPrice(minOf(r.short.items))}</p>
       <p class="lede">${esc(r.short.note)}</p>
-      <div class="ratelist">${r.short.items.map(i=>`<div class="row"><span class="k">${esc(i.dur)}</span><span class="d">${esc(i.images)}</span><span class="mega">${money(i.price)}</span></div>`).join("")}</div>
-      <div class="form-actions"><a class="btn ghost" href="/book?service=portrait">Book a short shoot ${ARR}</a></div>
+      <div class="ratelist">${r.short.items.map(i=>`<div class="row"><span class="k">${esc(i.dur)}</span><span class="d">${esc(i.images)}</span><span class="num">${money(i.price)}</span></div>`).join("")}</div>
+      <div class="form-actions"><a class="btn line" href="/book?service=portrait">Book a short shoot ${ARR}</a></div>
     </div>
     <div class="panel rv" id="day" style="--d:.08s">
       <h2>${esc(r.day.title)}</h2>
-      <p class="mega startp">${fromPrice(minOf(r.day.items))}</p>
+      <p class="num startp">${fromPrice(minOf(r.day.items))}</p>
       <p class="lede">${esc(r.day.note)}</p>
-      <div class="ratelist">${r.day.items.map(i=>`<div class="row one"><span class="k">${esc(i.hours)}</span><span class="mega">${money(i.price)}</span></div>`).join("")}
-        <div class="row"><span class="k">Each additional hour</span><span class="d">Maximum ${r.day.overtimeMax} hours on any single day</span><span class="mega">${money(r.day.overtime)}</span></div></div>
-      <div class="form-actions"><a class="btn ghost" href="/book?service=event">Book a day ${ARR}</a></div>
+      <div class="ratelist">${r.day.items.map(i=>`<div class="row one"><span class="k">${esc(i.hours)}</span><span class="num">${money(i.price)}</span></div>`).join("")}
+        <div class="row"><span class="k">Each additional hour</span><span class="d">Maximum ${r.day.overtimeMax} hours on any single day</span><span class="num">${money(r.day.overtime)}</span></div></div>
+      <div class="form-actions"><a class="btn line" href="/book?service=event">Book a day ${ARR}</a></div>
     </div>
   </div></section>
 
@@ -337,14 +297,14 @@ V.rates = () => {
     <div class="addons">
       ${r.addons.map((a,i)=>`<div class="addon rv" style="--d:${(i%3)*.06}s">
         <span><strong>${esc(a.name)}</strong><p>${esc(a.note)}</p></span>
-        <span class="pr"><span class="mega">${money(a.price)}</span><small>${esc(a.unit)}</small></span>
+        <span class="pr"><span class="num">${money(a.price)}</span><small>${esc(a.unit)}</small></span>
       </div>`).join("")}
     </div>
   </div></section>
 
   <section class="section pt0" id="estimate"><div class="wrap">
-    <div class="estimator glow rv">
-      <div class="gridlines" aria-hidden="true"></div>
+    <div class="estimator rv">
+      
       <div>
         <h2>Estimate a day rate.</h2>
         <p class="lede" style="margin-top:14px;font-size:1rem">Rough working figure for events, weddings and corporate days. The written quote is what counts.</p>
@@ -361,15 +321,24 @@ V.rates = () => {
       </div>
       <div class="out" aria-live="polite">
         <span class="label">Working estimate</span>
-        <span class="mega" id="q-out"></span>
+        <span class="num" id="q-out"></span>
         <p class="hint">Travel is free within 15 km of Braamfontein, then ${money(travel?travel.price:0)} per kilometre.</p>
-        <a class="btn magnetic" style="margin-top:20px" href="/book?service=event">Book this day ${ARR}</a>
+        <a class="btn" style="margin-top:20px" href="/book?service=event">Book this day ${ARR}</a>
       </div>
     </div>
   </div></section>
   ${ctaBlock()}`;
 };
 
+/* Package rows, shared by Rates and the Graduation page */
+function pkgRows(items,r){
+  const price = n => `<span class="cur">${esc(r.currency)}</span>${num(n)}`;
+  return `<div class="pkgs">${items.map((p,i)=>`<div class="pkg rv ${p.feature?"featured":""}" style="--d:${i*.06}s">
+      <div><div class="name">${esc(p.name)}</div><div class="meta">${esc(p.dur)}, ${esc(p.images)}</div>${p.feature?'<span class="mark">Most booked</span>':""}</div>
+      <ul>${p.includes.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+      <div class="buy"><span class="num">${price(p.price)}</span><a class="btn ${p.feature?"":"line"}" href="/book?service=graduation&pkg=${encodeURIComponent(p.name)}">Book ${esc(p.name)} ${ARR}</a></div>
+    </div>`).join("")}</div>`;
+}
 const BOOK_STEPS = ["The shoot","Your details","Review and send"];
 /* Start times every 15 minutes, 05:00 to 23:00, in the same "HH:MM" form the time box used to send */
 /* Package field: a list of the graduation packages with the price under it, or free text for other shoots */
@@ -401,15 +370,15 @@ V.book = (q,o={}) => {
     <div class="split-photo">
       ${pic(PAGE_PHOTOS.book[step-1]||PAGE_PHOTOS.book[0],{sizes:"(max-width:960px) 100vw, 45vw",eager:true,high:true,alt:""})}
       <div class="over" aria-hidden="true">
-        <span class="mega">${pad2(step)}<small>/03</small></span>
+        <span class="num">${pad2(step)}<small>/03</small></span>
         <div class="h3">${esc(BOOK_STEPS[step-1])}</div>
       </div>
     </div>
-    <div class="split-body glow"><div class="gridlines" aria-hidden="true"></div><div class="inner">
+    <div class="split-body"><div class="inner">
       <h1>Book a shoot.</h1>
       <p class="lede">This is a booking request, not a confirmed booking. I check my diary and either approve or decline it based on availability, and I reply promptly. No payment here.</p>
       <div class="stepper" id="stepper">
-        ${BOOK_STEPS.map((t,i)=>`<div class="${step===i+1?"on":step>i+1?"done":""}"><b>${pad2(i+1)}</b>${esc(t)}</div>`).join("")}
+        ${BOOK_STEPS.map((t,i)=>`<div class="${step===i+1?"on":step>i+1?"done":""}"><b>${i+1}.</b>${esc(t)}</div>`).join("")}
       </div>
       <form id="bookform" novalidate>
       <div data-step="1" style="${step===1?"":"display:none"}">
@@ -435,7 +404,7 @@ V.book = (q,o={}) => {
           <div class="err" id="e-location">Where are we shooting?</div></div>
         <div class="field"><label for="b-notes">Anything I should know</label>
           <textarea class="input" id="b-notes" name="notes" placeholder="Shot list, family members joining, timings, references, budget">${esc(b.notes||"")}</textarea></div>
-        <div class="form-actions"><button type="button" class="btn magnetic" data-go="2">Continue ${ARR}</button></div>
+        <div class="form-actions"><button type="button" class="btn" data-go="2">Continue ${ARR}</button></div>
       </div>
 
       <div data-step="2" style="${step===2?"":"display:none"}">
@@ -460,18 +429,18 @@ V.book = (q,o={}) => {
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></div>
         <div class="notice">Your details are used to prepare a quote and, if you go ahead, a booking agreement. They are not shared with anyone else.</div>
-        <div class="form-actions"><button type="button" class="btn ghost" data-go="1">Back</button>
-          <button type="button" class="btn magnetic" data-go="3">Review ${ARR}</button></div>
+        <div class="form-actions"><button type="button" class="btn line" data-go="1">Back</button>
+          <button type="button" class="btn" data-go="3">Review ${ARR}</button></div>
       </div>
 
       <div data-step="3" style="${step===3?"":"display:none"}">
         <div id="review"></div>
         <div class="notice" style="margin:24px 0 0">This is a request. Your date is only booked once I approve it. I get your details by email, check my availability and reply promptly to approve or decline.</div>
         <div class="notice" style="margin:12px 0 0">${esc(CONFIG.booking.terms)}</div>
-        <div class="form-actions"><button type="button" class="btn ghost" data-go="2">Back</button>
-          <button type="submit" class="btn magnetic" id="sendbtn">Send booking request ${ARR}</button>
-          <a class="btn ghost" id="wabtn" target="_blank" rel="noopener" href="${waLink("Hi Tshedza, I'd like to book a shoot.")}">Send on WhatsApp instead</a>
-          <a class="btn ghost" id="mailbtn" href="mailto:${esc(CONFIG.contact.bookings)}">Send by email instead</a></div>
+        <div class="form-actions"><button type="button" class="btn line" data-go="2">Back</button>
+          <button type="submit" class="btn" id="sendbtn">Send booking request ${ARR}</button>
+          <a class="btn line" id="wabtn" target="_blank" rel="noopener" href="${waLink("Hi Tshedza, I'd like to book a shoot.")}">Send on WhatsApp instead</a>
+          <a class="btn line" id="mailbtn" href="mailto:${esc(CONFIG.contact.bookings)}">Send by email instead</a></div>
       </div>
       </form>
       <div id="booked" style="display:none"></div>
@@ -486,9 +455,9 @@ V.contact = () => {
   <section class="split-page">
     <div class="split-photo">
       ${pic(PAGE_PHOTOS.contact,{sizes:"(max-width:960px) 100vw, 45vw",eager:true,high:true,alt:""})}
-      <div class="over" aria-hidden="true"><span class="mega">Say hi.</span></div>
+      <div class="over" aria-hidden="true"><span class="num">Say hi.</span></div>
     </div>
-    <div class="split-body glow"><div class="gridlines" aria-hidden="true"></div><div class="inner">
+    <div class="split-body"><div class="inner">
       <h1>Get in touch.</h1>
       <p class="lede">Message, call or email. For a booking, the booking form gets you a quote fastest because it has everything I need.</p>
       <div class="contact-list">
@@ -503,8 +472,8 @@ V.contact = () => {
         <div class="static"><span class="k">${ICON.pin}Based in</span><span class="v">${esc(CONFIG.brand.city)}, shooting Gauteng and beyond</span><span></span></div>
       </div>
       <div class="form-actions">
-        <a class="btn magnetic" href="/book">Booking enquiry ${ARR}</a>
-        <a class="btn ghost" href="${waLink("Hi Tshedza,")}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="/book">Booking enquiry ${ARR}</a>
+        <a class="btn line" href="${waLink("Hi Tshedza,")}" target="_blank" rel="noopener">WhatsApp</a>
       </div>
       <div class="form-card">
         <h2>Send a message.</h2>
@@ -516,8 +485,8 @@ V.contact = () => {
           <div class="field"><label for="cf-message">Message <span class="req">*</span></label><textarea class="input" id="cf-message" name="message" required></textarea></div>
           <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></div>
           <div class="form-actions">
-            <button class="btn magnetic" type="submit">Send message ${ARR}</button>
-            <a class="btn ghost" id="cf-mailto" href="mailto:${esc(c.email)}">Open in email instead</a>
+            <button class="btn" type="submit">Send message ${ARR}</button>
+            <a class="btn line" id="cf-mailto" href="mailto:${esc(c.email)}">Open in email instead</a>
           </div>
         </form>
         <p class="hint" id="cf-note" style="margin-top:14px"></p>
@@ -534,7 +503,7 @@ V.about = () => `
         <div class="who"><img src="assets/brand/infint-wordmark-ink-transparent.png" width="867" height="165" alt="Infint"></div>
         <p>${esc(CONFIG.brand.intro)}</p>
         <p>Infint is run by ${esc(CONFIG.brand.owner)} out of ${esc(CONFIG.brand.city)}. What started with graduation shoots grew into events, sport, fashion and brand work, same approach every time: show up prepared, move at a good pace, and get the photos back before the day is old news.</p>
-        <div class="tagcloud">${CONFIG.aboutTags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <p class="tagline">${CONFIG.aboutTags.map(esc).join(", ")}.</p>
       </div>
       <div class="about-photo"><img src="assets/photos/about-tshedza.jpg?v=2" width="1200" height="1500" alt="Tshedza Tshiololi, Infint" loading="lazy"></div>
     </div>
@@ -556,12 +525,11 @@ V.about = () => `
 
   <section class="section pt0"><div class="wrap">
     <div class="faq-wrap">
-      <div class="side"><h2 class="h2 rv">Questions<span class="amber">.</span></h2>
+      <div class="side"><h2 class="h2 rv">Questions</h2>
         <p class="lede rv">Anything not covered here, ask on <a class="link" href="${waLink("Hi Tshedza, I have a question.")}" target="_blank" rel="noopener">WhatsApp</a> or by <a class="link" href="mailto:${esc(CONFIG.contact.email)}">email</a>.</p></div>
-      <div id="faq">
-        ${CONFIG.faq.map((f,i)=>`<div class="acc"><button type="button" aria-expanded="false" aria-controls="faq-${i}" id="faq-b-${i}">${esc(f.q)}<span class="pm" aria-hidden="true"></span></button>
-          <div class="body" id="faq-${i}" role="region" aria-labelledby="faq-b-${i}"><div><p>${esc(f.a)}</p></div></div></div>`).join("")}
-      </div>
+      <dl class="qa" id="faq">
+        ${CONFIG.faq.map((f,i)=>`<div class="rv" style="--d:${(i%4)*.04}s"><dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd></div>`).join("")}
+      </dl>
     </div>
   </div></section>
   ${ctaBlock()}`;
@@ -571,7 +539,7 @@ V.socials = () => `
   <section class="section pt0"><div class="wrap">
     ${socialCards()}
     <div class="linkrow rv"><p><strong>Everything in one place.</strong> All of the links above, plus anything new, on Linktree.</p>
-      <a class="btn ghost" href="${esc(CONFIG.social.linktree)}" target="_blank" rel="noopener">linktr.ee/tshedzatt ${ARR}</a></div>
+      <a class="btn line" href="${esc(CONFIG.social.linktree)}" target="_blank" rel="noopener">linktr.ee/tshedzatt ${ARR}</a></div>
   </div></section>
   ${ctaBlock()}`;
 
@@ -601,7 +569,7 @@ const gradPage = (home=false) => {
   <section class="page-head grad-hero"><div class="wrap">
     <h1 class="display rv">Graduation shoots.</h1>
     <p class="lede rv" style="--d:.08s">Book yours now!</p>
-    <a class="btn ghost rv" style="--d:.16s" href="${home?"/":"/graduation"}?s=packages">See packages and prices ${ARR}</a>
+    <a class="btn line rv" style="--d:.16s" href="${home?"/":"/graduation"}?s=packages">See packages and prices ${ARR}</a>
   </div></section>
   <section class="grad-reel" aria-label="Graduation photos">
     ${[0,1,2].map(row=>{
@@ -616,18 +584,10 @@ const gradPage = (home=false) => {
 
   <section class="section pt0" id="packages"><div class="wrap">
     <div class="head-row">
-      <div class="rv"><h2 class="h2">${esc(g.title)}</h2><p class="mega startp">${fromPrice(minOf(g.items))}</p></div>
+      <div class="rv"><h2 class="h2">${esc(g.title)}</h2><p class="num startp">${fromPrice(minOf(g.items))}</p></div>
       <p class="lede rv" style="--d:.08s">${esc(g.note)}</p>
     </div>
-    <div class="pkgs">
-      ${g.items.map((p,i)=>`<div class="pkg rv ${p.feature?"featured":""}" style="--d:${i*.08}s">
-        <div class="top"><span class="name">${esc(p.name)}</span>${p.feature?'<span class="badge">Most booked</span>':`<span class="label">${esc(p.dur)}</span>`}</div>
-        <div class="mega">${price(p.price)}</div>
-        <div class="sub">${p.feature?esc(p.dur)+", ":""}${esc(p.images)}</div>
-        <ul>${p.includes.map(i=>`<li><span>${esc(i)}</span></li>`).join("")}</ul>
-        <a class="btn ${p.feature?"magnetic":"ghost"}" href="/book?service=graduation&pkg=${encodeURIComponent(p.name)}">Book ${esc(p.name)} ${ARR}</a>
-      </div>`).join("")}
-    </div>
+    ${pkgRows(g.items,r)}
   </div></section>
 
   <section class="section pt0" id="how"><div class="wrap">
@@ -644,9 +604,9 @@ const gradPage = (home=false) => {
     <div class="addons">
       <div class="addon rv"><span><strong>Book early</strong><p>Graduation weeks fill up. Book two to three weeks ahead to get the slot you want.</p></span></div>
       <div class="addon rv" style="--d:.06s"><span><strong>Changing the date</strong><p>Booking fees are non-refundable but transferable once, up to 14 days before the shoot.</p></span></div>
-      ${rush?`<div class="addon rv"><span><strong>${esc(rush.name)}</strong><p>${esc(rush.note)}</p></span><span class="pr"><span class="mega">${money(rush.price)}</span><small>${esc(rush.unit)}</small></span></div>`:""}
-      ${extra?`<div class="addon rv" style="--d:.06s"><span><strong>${esc(extra.name)}</strong><p>${esc(extra.note)}</p></span><span class="pr"><span class="mega">${money(extra.price)}</span><small>${esc(extra.unit)}</small></span></div>`:""}
-      ${travel?`<div class="addon rv"><span><strong>${esc(travel.name)}</strong><p>${esc(travel.note)}</p></span><span class="pr"><span class="mega">${money(travel.price)}</span><small>${esc(travel.unit)}</small></span></div>`:""}
+      ${rush?`<div class="addon rv"><span><strong>${esc(rush.name)}</strong><p>${esc(rush.note)}</p></span><span class="pr"><span class="num">${money(rush.price)}</span><small>${esc(rush.unit)}</small></span></div>`:""}
+      ${extra?`<div class="addon rv" style="--d:.06s"><span><strong>${esc(extra.name)}</strong><p>${esc(extra.note)}</p></span><span class="pr"><span class="num">${money(extra.price)}</span><small>${esc(extra.unit)}</small></span></div>`:""}
+      ${travel?`<div class="addon rv"><span><strong>${esc(travel.name)}</strong><p>${esc(travel.note)}</p></span><span class="pr"><span class="num">${money(travel.price)}</span><small>${esc(travel.unit)}</small></span></div>`:""}
     </div>
   </div></section>
 
@@ -691,10 +651,10 @@ function showSeasonPromo(){
         <span class="pm-tag">${esc(s.label)}</span>
         <h2>Book your graduation shoot.</h2>
         <p>Book yours now! Edited photos in five working days, on campus or wherever you choose.</p>
-        <div class="pm-price"><span class="label">Packages from</span><span class="mega">${money(minOf(g.items))}</span></div>
+        <div class="pm-price"><span class="label">Packages from</span><span class="num">${money(minOf(g.items))}</span></div>
         <div class="actions">
-          <a class="btn magnetic" data-book href="/book?service=graduation">Book my shoot ${ARR}</a>
-          <a class="btn ghost" href="/graduation">See all the photos</a>
+          <a class="btn" data-book href="/book?service=graduation">Book my shoot ${ARR}</a>
+          <a class="btn line" href="/graduation">See all the photos</a>
         </div>
       </div>
       <div class="pm-cols" aria-hidden="true">${cols.map((ids,ci)=>`<div class="pm-col${ci===1?" down":""}"><div class="pm-col-track">${[0,1].map(()=>`<div class="pm-col-set">${ids.map(id=>`<div class="pm-ph" style="aspect-ratio:${photo(id).r}">${pic(id,{sizes:"(max-width:760px) 30vw, 16vw",alt:""})}</div>`).join("")}</div>`).join("")}</div></div>`).join("")}</div>
@@ -704,7 +664,7 @@ function showSeasonPromo(){
       <div class="pm-pkgs">${g.items.map(p=>`<div class="pm-pkg${p.feature?" feat":""}">
         ${p.feature?'<span class="pm-badge">Most booked</span>':""}
         <strong>${esc(p.name)}</strong>
-        <span class="mega">${money(p.price)}</span>
+        <span class="num">${money(p.price)}</span>
         <span class="pm-sub">${esc(p.dur)}, ${esc(p.images)}</span>
       </div>`).join("")}</div>
       <h3>How it works</h3>
@@ -754,6 +714,7 @@ function paint(opts={}){
   const token=S.paintId=(S.paintId||0)+1;
   document.title = TITLES[page] ? TITLES[page]+" · Infint" : "Infint";
   $("#canon").href = "https://infint.co.za"+path+(page==="work"&&q.f?"?f="+encodeURIComponent(q.f):"");
+  document.body.dataset.page=page;
   markNav(page);
   setMenu(false);
   if(opts.keepScroll){ const st=$("#stepper"); if(st) window.scrollTo(0,Math.max(0,st.getBoundingClientRect().top+scrollY-120)); }
@@ -794,7 +755,7 @@ window.addEventListener("hashchange",()=>{ if(fromHash()) render(); });
 /* Reveal on scroll. Items that enter together are staggered; classes are removed afterwards so hover transitions stay quick. */
 let revealIO;
 function observeReveal(){
-  const els=$$(".rv,.step");
+  const els=$$(".rv");
   if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return;}
   if(revealIO) revealIO.disconnect();
   revealIO=new IntersectionObserver(es=>{
@@ -863,31 +824,19 @@ function wireView(page,q){
   if(page==="rates") wireEstimator();
   if(page==="book") wireBooking();
   if(page==="contact") wireContactForm();
-  if(page==="about") wireFaq();
 }
 
-/* Home hero slideshow */
+/* Home: a photo follows the pointer over the list of kinds of work (desktop only) */
 function wireHero(){
-  const slides=$$("#hero-photo .slide"), dots=$$(".hero-dots button");
-  if(slides.length<2) return;
-  let i=0;
-  const load=s=>{const img=s.querySelector("img"), src=s.querySelector("source");
-    if(src&&src.dataset.srcset){src.srcset=src.dataset.srcset;delete src.dataset.srcset;}
-    if(img.dataset.src){img.srcset=img.dataset.srcset;img.src=img.dataset.src;delete img.dataset.src;delete img.dataset.srcset;}};
-  const show=n=>{
-    i=(n+slides.length)%slides.length;
-    load(slides[i]); load(slides[(i+1)%slides.length]);
-    slides.forEach((s,k)=>s.classList.toggle("on",k===i));
-    dots.forEach((d,k)=>{d.classList.remove("on");if(k===i){void d.offsetWidth;d.classList.add("on");}});
-    $("#hero-word").innerHTML=`<span>${esc(slides[i].dataset.word)}</span>`;
-    $("#hero-count").innerHTML=`<b>${pad2(i+1)}</b> / ${pad2(slides.length)}`;
-  };
-  const start=()=>{S.timers.forEach(t=>clearInterval(t));S.timers=[setInterval(()=>{if(!document.hidden)show(i+1);},6500)];};
-  dots.forEach((d,k)=>d.addEventListener("click",()=>{show(k);start();}));
-  /* The next photo downloads after the page has finished loading, so it does not slow the first one */
-  const later=()=>setTimeout(()=>load(slides[1]),1500);
-  document.readyState==="complete"?later():addEventListener("load",later,{once:true});
-  if(!RM.matches) start();
+  const prev=$("#cat-prev"); if(!prev||!FINE.matches) return;
+  const img=$("img",prev); let x=0,y=0,raf=0;
+  const place=()=>{raf=0; const w=prev.offsetWidth,h=prev.offsetHeight;
+    prev.style.transform=`translate3d(${Math.min(x+28,innerWidth-w-12)}px,${Math.max(12,Math.min(y-h/2,innerHeight-h-12))}px,0)`;};
+  $$(".cat-list a").forEach(a=>{
+    a.addEventListener("mouseenter",()=>{img.src=a.dataset.prev; prev.classList.add("show");});
+    a.addEventListener("mouseleave",()=>prev.classList.remove("show"));
+    a.addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(place);});
+  });
 }
 
 /* Lightbox */
@@ -924,15 +873,6 @@ function wireEstimator(){
     out.classList.remove("bump"); void out.offsetWidth; out.classList.add("bump");
   };
   [hrs,km,sh].forEach(el=>el.addEventListener("input",calc)); calc();
-}
-
-/* FAQ accordion */
-function wireFaq(){
-  $$(".acc button").forEach(b=>b.addEventListener("click",()=>{
-    const acc=b.parentElement, open=acc.classList.contains("open");
-    $$(".acc").forEach(a=>{a.classList.remove("open");a.querySelector("button").setAttribute("aria-expanded","false");});
-    if(!open){acc.classList.add("open");b.setAttribute("aria-expanded","true");}
-  }));
 }
 
 /* Sending forms. Returns the server's reply; ok is true only when the server confirms the email went out. */
@@ -1018,7 +958,7 @@ async function sendBooking(){
       ${reply.acknowledged?`A copy of your details is on its way to <strong>${esc(b.email)}</strong>. If it isn't in your inbox in a few minutes, check spam.`:""}</p>
       <div class="review">${bookingLines().filter(([,v])=>v!=="-").map(([k,v])=>`<div class="r"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}</div>
       <div class="notice" style="margin:24px 0 0">Nothing to pay yet. I'll send payment details only once I've confirmed I'm available.</div>
-      <div class="form-actions"><a class="btn magnetic" href="/work">See my work ${ARR}</a><a class="btn ghost" href="/">Back to home</a></div>`;
+      <div class="form-actions"><a class="btn" href="/work">See my work ${ARR}</a><a class="btn line" href="/">Back to home</a></div>`;
     S.booking={}; window.scrollTo(0,0);
   }else if(reply.fields&&reply.fields.length){
     const first=reply.fields.map(k=>Object.keys(STEP_FIELDS).find(s=>STEP_FIELDS[s].includes(k))).filter(Boolean).sort()[0];
@@ -1109,28 +1049,3 @@ paintNav();
 paintFooter();
 fromHash();
 render();
-
-/* Marquee hover: only the hovered row eases down; the others keep moving */
-(function(){
-  const fine=matchMedia('(hover:hover) and (pointer:fine)');
-  let cur=null;
-  function ramp(tr,to){
-    const an=tr.getAnimations()[0]; if(!an) return;
-    cancelAnimationFrame(tr._r);
-    const step=()=>{
-      const d=to-an.playbackRate;
-      if(Math.abs(d)<0.01){an.playbackRate=to;return;}
-      an.playbackRate+=d*0.07;
-      tr._r=requestAnimationFrame(step);
-    };
-    step();
-  }
-  document.addEventListener('mouseover',e=>{
-    if(!fine.matches||!e.target.closest) return;
-    const row=e.target.closest('.mq-track');
-    if(row===cur) return;
-    if(cur) ramp(cur,1);
-    cur=row;
-    if(row) ramp(row,0.12);
-  });
-})();

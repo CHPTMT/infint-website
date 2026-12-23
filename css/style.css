@@ -13,7 +13,7 @@
   --line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);
   --white:#FFFFFF;--text:#FFFFFF;--mute:#F5F5F3;--bone:#F5F5F3;
   --accent:#FFA000;--accent-2:#FF7A00;--warm:#FFE2B0;--ok:#3FB37F;--warn:#FF6B5B;
-  --max:1600px;--max-wide:1880px;--gut:clamp(20px,4vw,64px);
+  --max:1880px;--max-wide:1880px;--gut:clamp(20px,4vw,64px);
   --sec:clamp(80px,11vw,180px);--hdr:72px;
   --r:14px;--r-in:10px;--r-lg:24px;
   --ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);

@@ -232,6 +232,12 @@ V.home = () => {
     </div>
   </div></section>
 
+  <section class="band" aria-label="What I shoot">
+    <p class="vh">Your day, shot properly. Portraits, events, prom, sport, fashion.</p>
+    <div class="band-row a" aria-hidden="true"><div class="band-track">${Array(4).fill("<span>Your day, shot properly</span>").join("")}</div></div>
+    <div class="band-row b" aria-hidden="true"><div class="band-track">${Array(4).fill("<span>Portraits Events Prom Sport Fashion</span>").join("")}</div></div>
+  </section>
+
   <section class="section pt0"><div class="wrap wide">
     <div class="head-row">
       <h2 class="h2 rv">Recent frames.</h2>
@@ -264,12 +270,6 @@ V.home = () => {
         <span class="mega" aria-hidden="true">${pad2(i+1)}</span><h3 class="h3">${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}
     </ol>
   </div></section>
-
-  <section class="band" aria-label="What I shoot">
-    <p class="vh">Your day, shot properly. Portraits, events, prom, sport, fashion.</p>
-    <div class="band-row a" aria-hidden="true"><div class="band-track">${Array(4).fill("<span>Your day, shot properly</span>").join("")}</div></div>
-    <div class="band-row b" aria-hidden="true"><div class="band-track">${Array(4).fill("<span>Portraits Events Prom Sport Fashion</span>").join("")}</div></div>
-  </section>
 
   <section class="section pt0"><div class="wrap">
     <div class="head-row">

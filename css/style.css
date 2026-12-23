@@ -673,7 +673,7 @@ body.promo-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.pm-col-track{animation:none}}
 /* ---- Pieces from the revamp, in the live colours (ink page, white and bone text, amber accent) ---- */
 /* Big word band: two rows of condensed capitals that drift in opposite directions. No photo on it. */
-.band{position:relative;overflow:hidden;padding:clamp(36px,5vw,72px) 0;display:grid;gap:clamp(4px,1vw,14px);background:var(--ink-3)}
+.band{position:relative;overflow:hidden;padding:clamp(36px,5vw,72px) 0;display:grid;gap:clamp(4px,1vw,14px);background:var(--ink-3);margin-bottom:clamp(56px,7vw,110px)}
 .band-row{overflow:hidden;white-space:nowrap}
 .band-track{display:inline-flex;animation:band 48s linear infinite}
 .band-row.b .band-track{animation-direction:reverse;animation-duration:60s}

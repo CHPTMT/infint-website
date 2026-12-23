@@ -687,7 +687,7 @@ body.promo-open{overflow:hidden}
 .phone{padding:0;border-radius:0;background:#fff;border:2px solid var(--bone);box-shadow:none}
 .phone .screen{padding-top:0;border-radius:0}
 .phone .screen::before{display:none}
-.phone-card{align-items:flex-start;text-align:left}
+.phone-card{align-items:center;text-align:center}
 .phone-card .plat{font-family:var(--anybody);font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(1.8rem,2.6vw,2.4rem);margin-top:18px}
 .phone-card .handle{margin:6px 0 14px}
 .phone-card .btn.ghost{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:rgba(245,245,243,.12);color:var(--white);box-shadow:none}
@@ -695,4 +695,4 @@ body.promo-open{overflow:hidden}
   .phone:hover{transform:none;box-shadow:none}
   .phone-card .btn.ghost:hover{background:var(--accent);color:var(--ink);box-shadow:none}
 }
-@media(max-width:900px){.phone{border-radius:0;padding:0}.phone .screen{border-radius:0;padding-top:0}.phone-card{scroll-snap-align:start}}
+@media(max-width:900px){.phone{border-radius:0;padding:0}.phone .screen{border-radius:0;padding-top:0}.phone-card{scroll-snap-align:center}}

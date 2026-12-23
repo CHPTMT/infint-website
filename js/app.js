@@ -218,12 +218,6 @@ V.home = () => {
       return `<div class="mq-track ${ri%2?"rev":""}">${ok.map(id=>cell(id,0)).join("")}${ok.map(id=>cell(id,1)).join("")}</div>`;}).join("")}
   </section>
 
-  <section class="band" aria-label="What I shoot">
-    <p class="vh">Your day, shot properly. Portraits, events, prom, sport, fashion.</p>
-    <div class="band-row a" aria-hidden="true"><div class="band-track">${Array(4).fill("<span>Your day, shot properly</span>").join("")}</div></div>
-    <div class="band-row b" aria-hidden="true"><div class="band-track">${Array(4).fill("<span>Portraits Events Prom Sport Fashion</span>").join("")}</div></div>
-  </section>
-
   <section class="section"><div class="wrap wide">
     <div class="head-row">
       <h2 class="h2 rv">Seven kinds of work.</h2>
@@ -271,9 +265,15 @@ V.home = () => {
     </ol>
   </div></section>
 
+  <section class="band" aria-label="What I shoot">
+    <p class="vh">Your day, shot properly. Portraits, events, prom, sport, fashion.</p>
+    <div class="band-row a" aria-hidden="true"><div class="band-track">${Array(4).fill("<span>Your day, shot properly</span>").join("")}</div></div>
+    <div class="band-row b" aria-hidden="true"><div class="band-track">${Array(4).fill("<span>Portraits Events Prom Sport Fashion</span>").join("")}</div></div>
+  </section>
+
   <section class="section pt0"><div class="wrap">
     <div class="head-row">
-      <h2 class="h2 anyb rv">Follow along.</h2>
+      <h2 class="h2 rv">Follow along.</h2>
       <a class="link rv" href="/socials">All socials ${ICON.go}</a>
     </div>
     ${socialCards()}
